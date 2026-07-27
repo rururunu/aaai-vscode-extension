@@ -1,0 +1,39 @@
+{
+  "name": "aaai-ide-context",
+  "displayName": "AAAi IDE Context",
+  "description": "Shares the active VS Code editor context with the local AAAi desktop app.",
+  "version": "0.1.1",
+  "publisher": "aaai",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "AAAi",
+      "properties": {
+        "aaai.contextEndpoint": {
+          "type": "string",
+          "default": "http://127.0.0.1:18480/api/context/ide",
+          "description": "Local AAAi IDE context endpoint."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "check": "tsc -p . --noEmit",
+    "package": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.6.2"
+  }
+}
