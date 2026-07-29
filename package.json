@@ -2,8 +2,12 @@
   "name": "aaai-ide-context",
   "displayName": "AAAi IDE Context",
   "description": "Shares the active VS Code editor context with the local AAAi desktop app.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "aaai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rururunu/aaai-vscode-extension.git"
+  },
   "engines": {
     "vscode": "^1.90.0"
   },

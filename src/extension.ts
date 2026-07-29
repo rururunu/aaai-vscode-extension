@@ -54,32 +54,32 @@ export function activate(context: vscode.ExtensionContext): void {
 
 async function pushCurrentContext(): Promise<void> {
   const editor = vscode.window.activeTextEditor;
+  if (!editor || editor.selection.isEmpty) {
+    return;
+  }
+  const document = editor.document;
+  const selection = editor.selection;
+  const selectedText = document.getText(selection);
+  if (!selectedText.trim()) {
+    return;
+  }
   const payload: IDEContextPayload = {
     provider: "ide",
     ide: "vscode",
-    workspace: vscode.workspace.workspaceFolders?.[0]?.uri.fsPath,
-  };
-
-  if (editor) {
-    const document = editor.document;
-    const workspaceFolder = vscode.workspace.getWorkspaceFolder(document.uri)
-      ?? vscode.workspace.workspaceFolders?.[0];
-    const selection = editor.selection;
-    payload.workspace = workspaceFolder?.uri.fsPath;
-    payload.active_file = document.uri.scheme === "file" ? document.uri.fsPath : undefined;
-    payload.language = document.languageId;
-    payload.cursor = {
+    workspace: (vscode.workspace.getWorkspaceFolder(document.uri)
+      ?? vscode.workspace.workspaceFolders?.[0])?.uri.fsPath,
+    active_file: document.uri.scheme === "file" ? document.uri.fsPath : undefined,
+    language: document.languageId,
+    selection: {
+      text: selectedText,
+      start_line: selection.start.line + 1,
+      end_line: selection.end.line + 1,
+    },
+    cursor: {
       line: selection.active.line + 1,
       column: selection.active.character + 1,
-    };
-    if (!selection.isEmpty) {
-      payload.selection = {
-        text: document.getText(selection),
-        start_line: selection.start.line + 1,
-        end_line: selection.end.line + 1,
-      };
-    }
-  }
+    },
+  };
 
   const endpoint = vscode.workspace
     .getConfiguration("aaai")
